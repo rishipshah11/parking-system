@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    write:
+      jdbc-url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=MySQL
+      username: sa
+      password:
+      driver-class-name: org.h2.Driver
+    read:
+      jdbc-url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=MySQL
+      username: sa
+      password:
+      driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+  kafka:
+    bootstrap-servers: ${spring.embedded.kafka.brokers}
+  data:
+    redis:
+      host: localhost
+      port: 6379
